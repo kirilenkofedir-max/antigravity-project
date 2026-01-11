@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Lumina Tarot | Premium Experience</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Outfit:wght@200;300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-accent: #0f0f0f;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.2);
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --glass-bg: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 50% -20%, rgba(45, 0, 79, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(20, 20, 60, 0.3) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 38px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold-glow);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-weight: 200;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 420px;
+            padding-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Premium Cards */
+        .spread-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .spread-card:active {
+            transform: scale(0.97);
+            border-color: var(--gold);
+        }
+
+        @media (hover: hover) {
+            .spread-card:hover {
+                transform: translateY(-5px);
+                border-color: rgba(212, 175, 55, 0.4);
+                box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1);
+            }
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+        }
+
+        .card-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            margin: 0 0 4px 0;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Progress States */
+        #progress-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-deep);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #progress-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .astrolabe {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: rotate 2s linear infinite;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        .progress-text {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Result View */
+        #result-view {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        #result-view.active {
+            display: block;
+        }
+
+        .result-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .result-title {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: var(--gold);
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .content-scroll {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-main);
+            overflow-y: auto;
+            max-height: 60vh;
+            padding-right: 10px;
+        }
+
+        .content-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .content-scroll::-webkit-scrollbar-thumb {
+            background: var(--gold-glow);
+            border-radius: 2px;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Card Render (if any) */
+        .card-placeholder {
+            height: 120px;
+            width: 80px;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            display: inline-block;
+            margin: 5px;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Lumina</h1>
+        <div class="subtitle">Ancient Wisdom • Modern Guidance</div>
+    </header>
+
+    <div class="grid-container" id="selection-view">
+        <div class="spread-card" onclick="startReading('daily')">
+            <div class="icon-box">☀️</div>
+            <div class="card-info">
+                <h3>Карта Дня</h3>
+                <p>Твоё личное послание и энергия этого момента</p>
+            </div>
+        </div>
+
+        <div class="spread-card" onclick="startReading('three_card')">
+            <div class="icon-box">🔮</div>
+            <div class="card-info">
+                <h3>Путь Триады</h3>
+                <p>Баланс прошлого, настоящего и будущего</p>
+            </div>
+        </div>
+
+        <div class="spread-card" onclick="startReading('celtic_cross')">
+            <div class="icon-box">✝️</div>
+            <div class="card-info">
+                <h3>Кельтский Крест</h3>
+                <p>Глушины анализ ситуации и скрытых факторов</p>
+            </div>
+        </div>
+
+        <div class="spread-card" onclick="startReading('love')">
+            <div class="icon-box">❤️</div>
+            <div class="card-info">
+                <h3>Союз Сердец</h3>
+                <p>Секреты чувств и зеркало отношений</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Button -->
+    <button class="history-btn" onclick="openHistory()"
+        style="position:fixed; top:20px; right:20px; background:transparent; border:none; font-size:24px; cursor:pointer; z-index:100;">📜</button>
+
+    <!-- Manual Input Modal -->
+    <div id="manual-input-view"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-deep); z-index:200; padding:20px; overflow-y:auto;">
+        <h2 style="font-family:'Cinzel'; color:var(--gold); text-align:center;">Выберите Карты</h2>
+        <input type="text" id="card-search" placeholder="Поиск карты..." oninput="filterCards()"
+            style="width:100%; padding:15px; background:var(--glass-bg); border:1px solid var(--gold); color:white; border-radius:12px; margin-bottom:20px; font-family:'Outfit';">
+        <div id="card-selector-grid"
+            style="display:grid; grid-template-columns:repeat(auto-fill, minmax(80px, 1fr)); gap:10px;"></div>
+        <div
+            style="position:fixed; bottom:20px; left:0; width:100%; padding:20px; background:var(--bg-deep); border-top:1px solid var(--glass-border); display:flex; gap:10px;">
+            <button class="action-btn" onclick="confirmManualSelection()">Готово (<span
+                    id="selected-count">0</span>)</button>
+            <button class="action-btn" style="width:auto; border-color:#ff4444; color:#ff4444;"
+                onclick="closeManualInput()">Отмена</button>
+        </div>
+    </div>
+
+    <!-- History View -->
+    <div id="history-view"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-deep); z-index:150; padding:20px; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2 style="font-family:'Cinzel'; color:var(--gold); margin:0;">История</h2>
+            <button onclick="closeHistory()"
+                style="background:transparent; border:none; color:var(--text-muted); font-size:24px;">✕</button>
+        </div>
+        <div id="history-list"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="progress-overlay">
+        <div class="astrolabe"></div>
+        <div class="progress-text" id="status-update">Соприкасаюсь с вечностью...</div>
+    </div>
+
+    <!-- Result State -->
+    <div id="result-view">
+        <div class="result-container">
+            <h2 class="result-title">Мистический Анализ</h2>
+
+            <!-- Card Display Section -->
+            <div id="card-display"
+                style="text-align:center; margin-bottom: 25px; display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+                <!-- Cards will be injected here -->
+            </div>
+
+            <div class="content-scroll" id="reading-content">
+                <!-- Textual analysis will be injected here -->
+            </div>
+        </div>
+        <button class="action-btn" onclick="resetUI()">Вернуться к началу</button>
+    </div>
+
+    <script>
+        // Initialize TG WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        tg.headerColor = '#050505';
+        tg.backgroundColor = '#050505';
+
+        // Define standard 78 tarot cards with Russian mappings
+        const TAROT_DECK = [
+            { id: "The Fool", name_ru: "Шут" },
+            { id: "The Magician", name_ru: "Маг" },
+            { id: "The High Priestess", name_ru: "Верховная Жрица" },
+            { id: "The Empress", name_ru: "Императрица" },
+            { id: "The Emperor", name_ru: "Император" },
+            { id: "The Hierophant", name_ru: "Иерофант" },
+            { id: "The Lovers", name_ru: "Влюбленные" },
+            { id: "The Chariot", name_ru: "Колесница" },
+            { id: "Strength", name_ru: "Сила" },
+            { id: "The Hermit", name_ru: "Отшельник" },
+            { id: "Wheel of Fortune", name_ru: "Колесо Фортуны" },
+            { id: "Justice", name_ru: "Справедливость" },
+            { id: "The Hanged Man", name_ru: "Повешенный" },
+            { id: "Death", name_ru: "Смерть" },
+            { id: "Temperance", name_ru: "Умеренность" },
+            { id: "The Devil", name_ru: "Дьявол" },
+            { id: "The Tower", name_ru: "Башня" },
+            { id: "The Star", name_ru: "Звезда" },
+            { id: "The Moon", name_ru: "Луна" },
+            { id: "The Sun", name_ru: "Солнце" },
+            { id: "Judgement", name_ru: "Суд" },
+            { id: "The World", name_ru: "Мир" },
+            // Wands (Жезлы)
+            { id: "Ace of Wands", name_ru: "Туз Жезлов" },
+            { id: "Two of Wands", name_ru: "Двойка Жезлов" },
+            { id: "Three of Wands", name_ru: "Тройка Жезлов" },
+            { id: "Four of Wands", name_ru: "Четверка Жезлов" },
+            { id: "Five of Wands", name_ru: "Пятерка Жезлов" },
+            { id: "Six of Wands", name_ru: "Шестерка Жезлов" },
+            { id: "Seven of Wands", name_ru: "Семерка Жезлов" },
+            { id: "Eight of Wands", name_ru: "Восьмерка Жезлов" },
+            { id: "Nine of Wands", name_ru: "Девятка Жезлов" },
+            { id: "Ten of Wands", name_ru: "Десятка Жезлов" },
+            { id: "Page of Wands", name_ru: "Паж Жезлов" },
+            { id: "Knight of Wands", name_ru: "Рыцарь Жезлов" },
+            { id: "Queen of Wands", name_ru: "Королева Жезлов" },
+            { id: "King of Wands", name_ru: "Король Жезлов" },
+            // Cups (Кубки)
+            { id: "Ace of Cups", name_ru: "Туз Кубков" },
+            { id: "Two of Cups", name_ru: "Двойка Кубков" },
+            { id: "Three of Cups", name_ru: "Тройка Кубков" },
+            { id: "Four of Cups", name_ru: "Четверка Кубков" },
+            { id: "Five of Cups", name_ru: "Пятерка Кубков" },
+            { id: "Six of Cups", name_ru: "Шестерка Кубков" },
+            { id: "Seven of Cups", name_ru: "Семерка Кубков" },
+            { id: "Eight of Cups", name_ru: "Восьмерка Кубков" },
+            { id: "Nine of Cups", name_ru: "Девятка Кубков" },
+            { id: "Ten of Cups", name_ru: "Десятка Кубков" },
+            { id: "Page of Cups", name_ru: "Паж Кубков" },
+            { id: "Knight of Cups", name_ru: "Рыцарь Кубков" },
+            { id: "Queen of Cups", name_ru: "Королева Кубков" },
+            { id: "King of Cups", name_ru: "Король Кубков" },
+            // Swords (Мечи)
+            { id: "Ace of Swords", name_ru: "Туз Мечей" },
+            { id: "Two of Swords", name_ru: "Двойка Мечей" },
+            { id: "Three of Swords", name_ru: "Тройка Мечей" },
+            { id: "Four of Swords", name_ru: "Четверка Мечей" },
+            { id: "Five of Swords", name_ru: "Пятерка Мечей" },
+            { id: "Six of Swords", name_ru: "Шестерка Мечей" },
+            { id: "Seven of Swords", name_ru: "Семерка Мечей" },
+            { id: "Eight of Swords", name_ru: "Восьмерка Мечей" },
+            { id: "Nine of Swords", name_ru: "Девятка Мечей" },
+            { id: "Ten of Swords", name_ru: "Десятка Мечей" },
+            { id: "Page of Swords", name_ru: "Паж Мечей" },
+            { id: "Knight of Swords", name_ru: "Рыцарь Мечей" },
+            { id: "Queen of Swords", name_ru: "Королева Мечей" },
+            { id: "King of Swords", name_ru: "Король Мечей" },
+            // Pentacles (Пентакли)
+            { id: "Ace of Pentacles", name_ru: "Туз Пентаклей" },
+            { id: "Two of Pentacles", name_ru: "Двойка Пентаклей" },
+            { id: "Three of Pentacles", name_ru: "Тройка Пентаклей" },
+            { id: "Four of Pentacles", name_ru: "Четверка Пентаклей" },
+            { id: "Five of Pentacles", name_ru: "Пятерка Пентаклей" },
+            { id: "Six of Pentacles", name_ru: "Шестерка Пентаклей" },
+            { id: "Seven of Pentacles", name_ru: "Семерка Пентаклей" },
+            { id: "Eight of Pentacles", name_ru: "Восьмерка Пентаклей" },
+            { id: "Nine of Pentacles", name_ru: "Девятка Пентаклей" },
+            { id: "Ten of Pentacles", name_ru: "Десятка Пентаклей" },
+            { id: "Page of Pentacles", name_ru: "Паж Пентаклей" },
+            { id: "Knight of Pentacles", name_ru: "Рыцарь Пентаклей" },
+            { id: "Queen of Pentacles", name_ru: "Королева Пентаклей" },
+            { id: "King of Pentacles", name_ru: "Король Пентаклей" }
+        ];
+
+        let selectedCards = [];
+        let currentSpreadForManual = null;
+
+        // Initialize SocketIO with fallback transports
+        const statusUpdate = document.getElementById('status-update');
+        const socket = io({
+            transports: ['polling', 'websocket'], // Try polling first for tunnel stability
+            reconnectionAttempts: 5,
+            timeout: 60000, // Increased to 60s for AI generation
+            ackTimeout: 60000
+        });
+
+        socket.on('connect', () => {
+            console.log('SocketConnected:', socket.id);
+        });
+
+        socket.on('connect_error', (error) => {
+            console.error('Socket Connection Error:', error);
+            if (document.getElementById('progress-overlay').classList.contains('active')) {
+                statusUpdate.textContent = "Связь с астралом прервана... Проверьте интернет.";
+            }
+        });
+
+        function startReading(type) {
+            tg.HapticFeedback.impactOccurred('medium');
+
+            if (!socket.connected) {
+                tg.showAlert('🌙 Связь с Гримуаром еще не установлена. Подождите пару секунд...');
+                return;
+            }
+
+            // Show action sheet for manual vs auto
+            tg.showPopup({
+                title: 'Метод Гадания',
+                message: 'Хотите вытянуть карты сами (физическая колода) или довериться звездам?',
+                buttons: [
+                    { id: 'auto', type: 'default', text: '✨ Довериться Звездам' },
+                    { id: 'manual', type: 'default', text: '🃏 Моя Колода' }
+                ]
+            }, (btnId) => {
+                if (btnId === 'manual') {
+                    openManualInput(type);
+                } else {
+                    executeReading(type, []);
+                }
+            });
+        }
+
+        function openManualInput(spreadType) {
+            currentSpreadForManual = spreadType;
+            selectedCards = [];
+            updateSelectionUI();
+            document.getElementById('manual-input-view').style.display = 'block';
+            filterCards();
+        }
+
+        function closeManualInput() {
+            document.getElementById('manual-input-view').style.display = 'none';
+        }
+
+        function filterCards() {
+            const query = document.getElementById('card-search').value.toLowerCase();
+            const grid = document.getElementById('card-selector-grid');
+            grid.innerHTML = '';
+
+            TAROT_DECK.forEach(cardOpts => {
+                const ruName = cardOpts.name_ru.toLowerCase();
+                const enName = cardOpts.id.toLowerCase();
+
+                if (ruName.includes(query) || enName.includes(query)) {
+                    const el = document.createElement('div');
+                    el.className = 'spread-card';
+                    el.style.flexDirection = 'column';
+                    el.style.padding = '10px';
+                    // Check if ID is in selectedCards
+                    const isSelected = selectedCards.includes(cardOpts.id);
+                    el.style.background = isSelected ? 'rgba(212, 175, 55, 0.2)' : 'var(--glass-bg)';
+                    el.style.border = isSelected ? '1px solid var(--gold)' : '1px solid transparent';
+                    el.onclick = () => toggleCardSelection(cardOpts.id);
+
+                    const imgUrl = getCardImageUrl(cardOpts.id);
+                    el.innerHTML = `<img src="${imgUrl}" style="width:40px; height:60px; border-radius:4px; object-fit:cover; margin-bottom:5px;">
+                                    <div style="font-size:10px; text-align:center; color:white;">${cardOpts.name_ru}</div>`;
+                    grid.appendChild(el);
+                }
+            });
+        }
+
+        function toggleCardSelection(card) {
+            if (selectedCards.includes(card)) {
+                selectedCards = selectedCards.filter(c => c !== card);
+            } else {
+                if (selectedCards.length >= 10) {
+                    tg.showAlert('Максимум 10 карт.');
+                    return;
+                }
+                selectedCards.push(card);
+            }
+            updateSelectionUI();
+            filterCards();
+        }
+
+        function updateSelectionUI() {
+            document.getElementById('selected-count').textContent = selectedCards.length;
+        }
+
+        function confirmManualSelection() {
+            if (selectedCards.length === 0) {
+                tg.showAlert('Выберите хотя бы одну карту.');
+                return;
+            }
+            closeManualInput();
+            executeReading(currentSpreadForManual, selectedCards);
+        }
+
+        function executeReading(type, manualCards) {
+            const userId = tg.initDataUnsafe.user?.id || 0;
+
+            document.getElementById('selection-view').style.display = 'none';
+            document.getElementById('progress-overlay').classList.add('active');
+            statusUpdate.textContent = "Соприкасаюсь с вечностью...";
+
+            const payload = {
+                spread: type,
+                user_id: userId,
+                question: "",
+                manual_cards: manualCards.length > 0 ? manualCards : null
+            };
+
+            socket.emit('request_reading', payload);
+        }
+
+        function resetUI() {
+            tg.HapticFeedback.impactOccurred('light');
+            document.getElementById('result-view').classList.remove('active');
+            document.getElementById('selection-view').style.display = 'grid';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- History Logic ---
+        function openHistory() {
+            const userId = tg.initDataUnsafe.user?.id || 0;
+            if (!userId) {
+                tg.showAlert("Не удалось определить пользователя.");
+                return;
+            }
+            document.getElementById('history-view').style.display = 'block';
+            document.getElementById('history-list').innerHTML = '<div style="text-align:center; color:var(--text-muted);">Загрузка...</div>';
+            socket.emit('request_history', { user_id: userId });
+        }
+
+        function closeHistory() {
+            document.getElementById('history-view').style.display = 'none';
+        }
+
+        socket.on('history_data', (data) => {
+            const list = document.getElementById('history-list');
+            list.innerHTML = '';
+
+            if (!data.readings || data.readings.length === 0) {
+                list.innerHTML = '<div style="text-align:center; color:var(--text-muted); margin-top:20px;">История пуста...</div>';
+                return;
+            }
+
+            data.readings.forEach(read => {
+                const el = document.createElement('div');
+                el.className = 'result-container'; // Reuse style
+                el.style.padding = '15px';
+                el.onclick = () => showFullHistory(read);
+                el.innerHTML = `
+                    <div style="font-family:'Cinzel'; color:var(--gold); font-size:16px; margin-bottom:5px;">${read.spread_type.toUpperCase()}</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">${new Date(read.created_at).toLocaleString()}</div>
+                    <div style="display:flex; gap:5px; overflow-x:auto; padding-bottom:5px; margin-bottom:10px;">
+                        ${read.cards.map(c => `<img src="${getCardImageUrl(c)}" style="width:30px; height:45px; border-radius:3px;">`).join('')}
+                    </div>
+                `;
+                list.appendChild(el);
+            });
+        });
+
+        function showFullHistory(read) {
+            closeHistory();
+            document.getElementById('selection-view').style.display = 'none';
+            document.getElementById('result-view').classList.add('active');
+
+            const contentEl = document.getElementById('reading-content');
+            const cardDisplay = document.getElementById('card-display');
+
+            cardDisplay.innerHTML = "";
+            read.cards.forEach(card => {
+                // Determine name to display (try mapping or raw)
+                let nameToDisplay = card;
+                let cardId = card;
+
+                // If card is object from backend
+                if (typeof card === 'object' && card.name) {
+                    cardId = card.name;
+                    nameToDisplay = card.name;
+                }
+
+                // Try to find Russian visual name
+                const mapObj = TAROT_DECK.find(c => c.id === cardId || c.name_ru === cardId);
+                if (mapObj) nameToDisplay = mapObj.name_ru;
+
+                addCardToUI(nameToDisplay, cardId);
+            });
+            contentEl.innerHTML = formatInterpretation(read.interpretation);
+        }
+
+        // Socket Listeners
+        socket.on('reading_progress', (data) => {
+            const textEl = document.getElementById('status-update');
+            const astrolabe = document.querySelector('.astrolabe');
+
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                textEl.textContent = data.message;
+                textEl.style.opacity = '1';
+
+                // Special visual for waiting/recharging
+                if (data.status === 'waiting') {
+                    astrolabe.style.borderColor = '#ff4444'; // Reddish tint for waiting
+                    astrolabe.style.animationDuration = '4s'; // Slower rotation
+                } else {
+                    astrolabe.style.borderColor = 'var(--gold)';
+                    astrolabe.style.animationDuration = '2s';
+                }
+            }, 300);
+        });
+
+        socket.on('reading_complete', (data) => {
+            tg.HapticFeedback.notificationOccurred('success');
+
+            document.getElementById('progress-overlay').classList.remove('active');
+            document.getElementById('result-view').classList.add('active');
+
+            const contentEl = document.getElementById('reading-content');
+            const cardDisplay = document.getElementById('card-display');
+
+            // Clear previous
+            cardDisplay.innerHTML = "";
+
+            // Extract entities if cards array is empty (fallback parsing)
+            if (!data.cards || data.cards.length === 0) {
+                // Look for bold text that looks like card names
+                const matches = data.interpretation.match(/\*\*(.*?)\*\*/g);
+                if (matches) {
+                    matches.slice(0, 5).forEach(m => {
+                        const name = m.replace(/\*\*/g, '');
+                        if (name.length > 3 && name.length < 40) {
+                            addCardToUI(name);
+                        }
+                    });
+                }
+            } else {
+                data.cards.forEach(card => {
+                    let cardId = card.name || card;
+                    // Map to Russian for display if possible
+                    const mapObj = TAROT_DECK.find(c => c.id === cardId);
+                    const displayName = mapObj ? mapObj.name_ru : cardId;
+                    addCardToUI(displayName, cardId);
+                });
+            }
+
+            contentEl.innerHTML = formatInterpretation(data.interpretation);
+        });
+
+        function getCardImageUrl(cardName) {
+            // Using placeholder logic for now, easily swappable for specific CDN
+            return `https://via.placeholder.com/150x250/1a1a1a/d4af37?text=${encodeURIComponent(cardName)}`;
+        }
+
+        function addCardToUI(displayName, cardKey) {
+            const cardDisplay = document.getElementById('card-display');
+            const cardEl = document.createElement('div');
+            cardEl.className = 'card-placeholder';
+            cardEl.style.display = 'flex';
+            cardEl.style.flexDirection = 'column';
+            cardEl.style.alignItems = 'center';
+            cardEl.style.justifyContent = 'center';
+            cardEl.style.padding = '0';
+            cardEl.style.border = 'none';
+
+            // Use English key for image URL logic
+            const imgUrl = getCardImageUrl(cardKey || displayName);
+
+            cardEl.innerHTML = `
+                <img src="${imgUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:8px; border:1px solid var(--gold);">
+                <div style="position:absolute; bottom:0; width:100%; background:rgba(0,0,0,0.7); font-size:10px; color:white; padding:2px; text-align:center; border-bottom-left-radius:8px; border-bottom-right-radius:8px;">${displayName}</div>
+            `;
+            cardDisplay.appendChild(cardEl);
+        }
+
+        socket.on('reading_error', (data) => {
+            tg.HapticFeedback.notificationOccurred('error');
+            alert(data.message || 'Связь прервалась. Попробуйте позже.');
+
+            // Wait 2 seconds before resetting so user sees the state
+            setTimeout(() => {
+                resetUI();
+                document.getElementById('progress-overlay').classList.remove('active');
+            }, 500);
+        });
+
+        function formatInterpretation(text) {
+            // Enhanced formatting
+            let formatted = text
+                .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--gold); font-size:1.1em;">$1</strong>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+
+            return `<p>${formatted}</p>`;
+        }
+
+        // Handle BackButton (TG native)
+        tg.BackButton.onClick(() => {
+            if (document.getElementById('result-view').classList.contains('active')) {
+                resetUI();
+            } else if (document.getElementById('manual-input-view').style.display === 'block') {
+                closeManualInput();
+            } else if (document.getElementById('history-view').style.display === 'block') {
+                closeHistory();
+            } else {
+                tg.close();
+            }
+        });
+
+        // Toggle back button visibility
+        const observer = new MutationObserver(() => {
+            const resultActive = document.getElementById('result-view').classList.contains('active');
+            const manualActive = document.getElementById('manual-input-view').style.display === 'block';
+            const historyActive = document.getElementById('history-view').style.display === 'block';
+
+            if (resultActive || manualActive || historyActive) {
+                tg.BackButton.show();
+            } else {
+                tg.BackButton.hide();
+            }
+        });
+        observer.observe(document.getElementById('result-view'), { attributes: true, attributeFilter: ['class'] });
+
+    </script>
+</body>
+
+</html>

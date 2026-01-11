@@ -1,0 +1,211 @@
+﻿.\venv\Scripts\python.exe :
+ C:\Users\fedor\Desktop\єьэ
+√щ ЄрЁю сюЄ\venv\Lib\site-p
+ackages\langchain_core\_api
+\deprecation.py:26: UserWar
+ning: Core Pydantic V1 func
+tionality isn't compatible 
+with Python 3.14 or greater
+.
+строка:1 знак:1
++ .\venv\Scripts\python.exe
+ -m src.main > bot_log_25.t
+xt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (C:\  
+  Users\fedor\....14 or    
+ greater.:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+  from pydantic.v1.fields i
+mport FieldInfo as FieldInf
+oV1
+Unexpected argument 'api_tr
+ansport' provided to ChatGo
+ogleGenerativeAI.
+C:\Users\fedor\Desktop\єьэ√
+щ ЄрЁю сюЄ\src\brain\nodes\
+__init__.py:1: UserWarning:
+ WARNING! api_transport is 
+not default parameter.
+                api_transpo
+rt was transferred to model
+_kwargs.
+                Please conf
+irm that api_transport is w
+hat you intended.
+  from .router import route
+r_node
+Unexpected argument 'api_tr
+ansport' provided to ChatGo
+ogleGenerativeAI.
+C:\Users\fedor\Desktop\єьэ√
+щ ЄрЁю сюЄ\src\brain\nodes\
+__init__.py:2: UserWarning:
+ WARNING! api_transport is 
+not default parameter.
+                api_transpo
+rt was transferred to model
+_kwargs.
+                Please conf
+irm that api_transport is w
+hat you intended.
+  from .handlers import cha
+tbot_node, interpreter_node
+Server initialized for asgi
+.
+{"version": "1.0", "event": "Starting Hybrid Agent Bot (Telegram + Web + SocketIO)"}
+{"event": "bot_polling_started"}
+INFO:     Started server pr
+ocess [20764]
+INFO:     Waiting for appli
+cation startup.
+INFO:     Application start
+up complete.
+ERROR:    [Errno 10048] err
+or while attempting to bind
+ on address ('127.0.0.1', 8
+000): [winerror 10048] юс√ў
+эю ЁрчЁх°рхЄё  Єюы№ъю юфэю 
+шёяюы№чютрэшх рфЁхёр ёюъхЄр
+ (яЁюЄюъюы/ёхЄхтющ рфЁхё/яю
+ЁЄ)
+INFO:     Waiting for appli
+cation shutdown.
+INFO:     Application shutd
+own complete.
+Unclosed client session
+client_session: <aiohttp.cl
+ient.ClientSession object a
+t 0x0000013C79E70AD0>
+Task exception was never re
+trieved
+future: <Task finished name
+='Task-1' coro=<main() done
+, defined at C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сюЄ\src
+\main.py:40> exception=Syst
+emExit(1)>
+Traceback (most recent call
+ last):
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\venv\Lib
+\site-packages\uvicorn\serv
+er.py", line 164, in startu
+p
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 1627, in cr
+eate_server
+OSError: [Errno 10048] erro
+r while attempting to bind 
+on address ('127.0.0.1', 80
+00): [winerror 10048] юс√ўэ
+ю ЁрчЁх°рхЄё  Єюы№ъю юфэю ш
+ёяюы№чютрэшх рфЁхёр ёюъхЄр 
+(яЁюЄюъюы/ёхЄхтющ рфЁхё/яюЁ
+Є)
+
+During handling of the abov
+e exception, another except
+ion occurred:
+
+Traceback (most recent call
+ last):
+  File "<frozen runpy>", li
+ne 198, in _run_module_as_m
+ain
+  File "<frozen runpy>", li
+ne 88, in _run_code
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\src\main
+.py", line 51, in <module>
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 203, in run
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 63, in __exit__
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 71, in close
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 215, in _cancel
+_all_tasks
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 706, in run
+_until_complete
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 677, in run
+_forever
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 2046, in _r
+un_once
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\events
+.py", line 94, in _run
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\src\main
+.py", line 44, in main
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 204, in run
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\runner
+s.py", line 127, in run
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 706, in run
+_until_complete
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 677, in run
+_forever
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\base_e
+vents.py", line 2046, in _r
+un_once
+  File "C:\Users\fedor\AppD
+ata\Local\Python\pythoncore
+-3.14-64\Lib\asyncio\events
+.py", line 94, in _run
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\src\main
+.py", line 38, in start_web
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\venv\Lib
+\site-packages\uvicorn\serv
+er.py", line 71, in serve
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\venv\Lib
+\site-packages\uvicorn\serv
+er.py", line 86, in _serve
+  File "C:\Users\fedor\Desk
+top\єьэ√щ ЄрЁю сюЄ\venv\Lib
+\site-packages\uvicorn\serv
+er.py", line 174, in startu
+p
+SystemExit: 1

@@ -1,0 +1,59 @@
+2026-01-09 07:35:39 [info     ] config_loaded                  webapp_url=https://chubby-camels-sneeze.loca.lt/webapp
+{"version": "1.1", "event": "Starting Hybrid Agent Bot (Telegram + Web + SocketIO)"}
+>>> System tasks launched. Waiting for events...
+{"event": "bot_polling_started"}
+>>> Telegram Bot Polling IS ACTIVE
+{"event": "web_server_started"}
+>>> Web Server (SocketIO) IS ACTIVE
+{"event": "Bot startup_event_triggered"}
+>>> Telegram Bot is ONLINE
+{"sid": "crKEJkoFDkhuOMQUAAAB", "event": "socketio_connect"}
+{"sid": "crKEJkoFDkhuOMQUAAAB", "event": "socketio_disconnect"}
+{"user_id": 458214370, "url": "https://chubby-camels-sneeze.loca.lt/webapp", "event": "user_started_triggered"}
+{"user_id": 458214370, "text": "\u043f\u0440\u0438\u0432\u0435\u0442 \u0443 \u043c\u0435\u043d\u044f \u0432\u044b\u043f\u043b \u0442\u0443\u0437 \u043f\u0435\u043d\u0442\u0430\u043a\u043b\u0435\u0439 \u0438 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0430 \u043f\u0435\u043d\u0442\u0430\u043a\u043b\u0435\u0439  \u043d\u0430 \u0432\u043e\u043f\u0440\u043e\u0441 \u0431\u0443\u0434\u0443\u0442 \u043b\u0438 \u0443 \u043c\u0435\u043d\u044f \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u044f", "event": "user_message"}
+DEBUG: Handler received message from 458214370: привет у меня выпл туз пентаклей и королева пентаклей  на вопрос будут ли у меня отношения
+{"user_id": 458214370, "pending_count": 1, "event": "message_aggregated"}
+{"user_id": 458214370, "count": 1, "event": "messages_combined"}
+DEBUG: process_message callback triggered for 458214370
+{"sid": "E3_Q0hmh1vALb27_AAAD", "event": "socketio_connect"}
+{"error": "Error 22 connecting to localhost:6379. \u0423\u0434\u0430\u043b\u0435\u043d\u043d\u044b\u0439 \u043a\u043e\u043c\u043f\u044c\u044e\u0442\u0435\u0440 \u043e\u0442\u043a\u043b\u043e\u043d\u0438\u043b \u044d\u0442\u043e \u0441\u0435\u0442\u0435\u0432\u043e\u0435 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435.", "event": "rate_limit_error"}
+DEBUG: Invoking graph for 458214370...
+{"type": "MemorySaver", "event": "checkpointer_initialized"}
+{"event": "graph_compiled"}
+{"text": "\u043f\u0440\u0438\u0432\u0435\u0442 \u0443 \u043c\u0435\u043d\u044f \u0432\u044b\u043f\u043b \u0442\u0443\u0437 \u043f\u0435\u043d\u0442\u0430\u043a\u043b\u0435\u0439 \u0438 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0430 \u043f\u0435\u043d\u0442\u0430\u043a", "event": "router_node_start"}
+DEBUG: router_node processing: привет у меня выпл туз пентаклей и королева пентак...
+{"step": "interpreter", "event": "router_node_decision"}
+DEBUG: router_node decision: interpreter
+{"msg_count": 1, "event": "interpreter_node_start"}
+{"event": "interpreter_node_success"}
+DEBUG: Graph success for 458214370, sending response...
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "celtic_cross", "user_id": 0, "event": "reading_requested"}
+{"text": "\u041f\u0440\u043e\u0432\u0435\u0434\u0438 \u043f\u043e\u043b\u043d\u044b\u0439 \u0440\u0438\u0442\u0443\u0430\u043b \u041a\u0435\u043b\u044c\u0442\u0441\u043a\u043e\u0433\u043e \u041a\u0440\u0435\u0441\u0442\u0430 (10 \u043a\u0430\u0440\u0442).", "event": "router_node_start"}
+DEBUG: router_node processing: Проведи полный ритуал Кельтского Креста (10 карт)....
+{"step": "interpreter", "event": "router_node_decision"}
+DEBUG: router_node decision: interpreter
+{"msg_count": 1, "event": "interpreter_node_start"}
+{"event": "interpreter_node_success"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "celtic_cross", "found_cards": [], "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "celtic_cross", "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "daily", "user_id": 0, "event": "reading_requested"}
+{"text": "\u0412\u044b\u0442\u044f\u043d\u0438 \u043e\u0434\u043d\u0443 \u043a\u0430\u0440\u0442\u0443 \u0434\u043d\u044f. \u041e\u043f\u0438\u0448\u0438 \u0435\u0451 \u044d\u043d\u0435\u0440\u0433\u0438\u044e, \u0441\u043e\u0432\u0435\u0442 \u043d\u0430 ", "event": "router_node_start"}
+DEBUG: router_node processing: Вытяни одну карту дня. Опиши её энергию, совет на ...
+{"step": "interpreter", "event": "router_node_decision"}
+DEBUG: router_node decision: interpreter
+{"msg_count": 3, "event": "interpreter_node_start"}
+{"event": "interpreter_node_success"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "daily", "found_cards": ["\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c"], "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "daily", "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "three_card", "user_id": 0, "event": "reading_requested"}
+{"text": "\u0421\u0434\u0435\u043b\u0430\u0439 \u0440\u0430\u0441\u043a\u043b\u0430\u0434 \u043d\u0430 \u0442\u0440\u0438 \u043a\u0430\u0440\u0442\u044b: \u041f\u0440\u043e\u0448\u043b\u043e\u0435 (\u0447\u0442\u043e \u0443\u0445\u043e\u0434\u0438\u0442),", "event": "router_node_start"}
+DEBUG: router_node processing: Сделай расклад на три карты: Прошлое (что уходит),...
+{"step": "interpreter", "event": "router_node_decision"}
+DEBUG: router_node decision: interpreter
+{"msg_count": 5, "event": "interpreter_node_start"}
+{"event": "interpreter_node_success"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "three_card", "found_cards": ["\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c"], "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "spread": "three_card", "event": "reading_complete"}
+{"sid": "E3_Q0hmh1vALb27_AAAD", "event": "socketio_disconnect"}
+{"sid": "FZiwDo6F2LErwRc9AAAF", "event": "socketio_connect"}
+{"sid": "FZiwDo6F2LErwRc9AAAF", "event": "socketio_disconnect"}

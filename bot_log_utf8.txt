@@ -1,0 +1,100 @@
+﻿\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 203, in run
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 63, in __exit__
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 71, in close
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 215, in _cancel_a
+ll_tasks
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 706, in run_u
+ntil_complete
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 677, in run_f
+orever
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 2046, in _run
+_once
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\events.py", l
+ine 94, in _run
+  File "C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сю
+Є\src\main.py", line 4
+2, in main
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 204, in run
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\runners.py", 
+line 127, in run
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 706, in run_u
+ntil_complete
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 677, in run_f
+orever
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\base_events.p
+y", line 2046, in _run
+_once
+  File "C:\Users\fedor
+\AppData\Local\Python\
+pythoncore-3.14-64\Lib
+\asyncio\events.py", l
+ine 94, in _run
+  File "C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сю
+Є\src\main.py", line 3
+6, in start_web
+  File "C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сю
+Є\venv\Lib\site-packag
+es\uvicorn\server.py",
+ line 71, in serve
+  File "C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сю
+Є\venv\Lib\site-packag
+es\uvicorn\server.py",
+ line 86, in _serve
+  File "C:\Users\fedor
+\Desktop\єьэ√щ ЄрЁю сю
+Є\venv\Lib\site-packag
+es\uvicorn\server.py",
+ line 174, in startup
+SystemExit: 1

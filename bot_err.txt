@@ -1,0 +1,107 @@
+C:\Users\fedor\Desktop\умный таро бот\venv\Lib\site-packages\langchain_core\_api\deprecation.py:26: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+C:\Users\fedor\Desktop\умный таро бот\src\brain\nodes\router.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  from google.generativeai.types import HarmCategory, HarmBlockThreshold
+Server initialized for asgi.
+G5nqv4rJO7xflKfFAAAA: Sending packet OPEN data {'sid': 'G5nqv4rJO7xflKfFAAAA', 'upgrades': ['websocket'], 'pingTimeout': 20000, 'pingInterval': 25000, 'maxPayload': 1000000}
+G5nqv4rJO7xflKfFAAAA: Received packet MESSAGE data 0
+emitting event "connected" to crKEJkoFDkhuOMQUAAAB [/]
+G5nqv4rJO7xflKfFAAAA: Sending packet MESSAGE data 2["connected",{"message":"Welcome to Lumina's Grimoire"}]
+G5nqv4rJO7xflKfFAAAA: Sending packet MESSAGE data 0{"sid":"crKEJkoFDkhuOMQUAAAB"}
+G5nqv4rJO7xflKfFAAAA: Received request to upgrade to websocket
+G5nqv4rJO7xflKfFAAAA: Upgrade to websocket successful
+jD-_COWPP7SSEVzNAAAC: Sending packet OPEN data {'sid': 'jD-_COWPP7SSEVzNAAAC', 'upgrades': ['websocket'], 'pingTimeout': 20000, 'pingInterval': 25000, 'maxPayload': 1000000}
+jD-_COWPP7SSEVzNAAAC: Received packet MESSAGE data 0
+emitting event "connected" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["connected",{"message":"Welcome to Lumina's Grimoire"}]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 0{"sid":"E3_Q0hmh1vALb27_AAAD"}
+jD-_COWPP7SSEVzNAAAC: Received request to upgrade to websocket
+jD-_COWPP7SSEVzNAAAC: Upgrade to websocket successful
+jD-_COWPP7SSEVzNAAAC: Received packet MESSAGE data 2["request_reading",{"spread":"celtic_cross","user_id":0,"question":""}]
+received event "request_reading" from E3_Q0hmh1vALb27_AAAD [/]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shuffling","message":"\ud83c\udf0c \u041d\u0430\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u044e\u0441\u044c \u043d\u0430 \u0432\u0430\u0448\u0438 \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u0438..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"drawing_cards","message":"\ud83c\udccf \u0422\u0430\u0441\u0443\u044e \u043a\u043e\u043b\u043e\u0434\u0443 \u0432 \u0442\u0438\u0448\u0438\u043d\u0435 \u044d\u0444\u0438\u0440\u0430..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shaping","message":"\u2728 \u041a\u0430\u0440\u0442\u044b \u043b\u043e\u0436\u0430\u0442\u0441\u044f \u0432 \u0443\u0437\u043e\u0440 \u0441\u0443\u0434\u044c\u0431\u044b..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"interpreting","message":"\ud83d\udd2e \u0412\u0438\u0434\u0435\u043d\u0438\u044f \u043e\u0431\u0440\u0435\u0442\u0430\u044e\u0442 \u0444\u043e\u0440\u043c\u0443..."}]
+emitting event "reading_complete" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_complete",{"spread":"celtic_cross","interpretation":"\u042f \u043c\u043e\u0433\u0443 \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u0430\u0442\u044c \u0432\u0430\u043c \u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0438 \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u0430\u0440\u0442\u044b \u0432 \u0440\u0430\u0441\u043a\u043b\u0430\u0434\u0435 \u041a\u0435\u043b\u044c\u0442\u0441\u043a\u0438\u0439 \u041a\u0440\u0435\u0441\u0442, \u043d\u043e \u043c\u043d\u0435 \u043d\u0443\u0436\u043d\u043e, \u0447\u0442\u043e\u0431\u044b \u0432\u044b \u043d\u0430\u0437\u0432\u0430\u043b\u0438 \u043c\u043d\u0435 \u044d\u0442\u0438 \u043a\u0430\u0440\u0442\u044b. \u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u044c\u0442\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f 10 \u043a\u0430\u0440\u0442, \u0438 \u044f \u043f\u0440\u043e\u0432\u0435\u0434\u0443 \u0434\u043b\u044f \u0432\u0430\u0441 \u0433\u043b\u0443\u0431\u043e\u043a\u0438\u0439 \u0444\u0438\u043b\u043e\u0441\u043e\u0444\u0441\u043a\u0438\u0439 \u0440\u0430\u0437\u0431\u043e\u0440, \u043e\u043f\u0438\u0441\u044b\u0432\u0430\u044f \u043a\u0430\u0436\u0434\u0443\u044e \u043f\u043e\u0437\u0438\u0446\u0438\u044e \u0438 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u043a\u0430\u0440\u0442\u044b.","cards":[]}]
+jD-_COWPP7SSEVzNAAAC: Received packet MESSAGE data 2["request_reading",{"spread":"daily","user_id":0,"question":""}]
+received event "request_reading" from E3_Q0hmh1vALb27_AAAD [/]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shuffling","message":"\ud83c\udf0c \u041d\u0430\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u044e\u0441\u044c \u043d\u0430 \u0432\u0430\u0448\u0438 \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u0438..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"drawing_cards","message":"\ud83c\udccf \u0422\u0430\u0441\u0443\u044e \u043a\u043e\u043b\u043e\u0434\u0443 \u0432 \u0442\u0438\u0448\u0438\u043d\u0435 \u044d\u0444\u0438\u0440\u0430..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shaping","message":"\u2728 \u041a\u0430\u0440\u0442\u044b \u043b\u043e\u0436\u0430\u0442\u0441\u044f \u0432 \u0443\u0437\u043e\u0440 \u0441\u0443\u0434\u044c\u0431\u044b..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"interpreting","message":"\ud83d\udd2e \u0412\u0438\u0434\u0435\u043d\u0438\u044f \u043e\u0431\u0440\u0435\u0442\u0430\u044e\u0442 \u0444\u043e\u0440\u043c\u0443..."}]
+emitting event "reading_complete" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_complete",{"spread":"daily","interpretation":"\u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043d\u0430\u0437\u043e\u0432\u0438\u0442\u0435 \u043a\u0430\u0440\u0442\u0443, \u043a\u043e\u0442\u043e\u0440\u0443\u044e \u0432\u044b \u0432\u044b\u0442\u044f\u043d\u0443\u043b\u0438, \u0438 \u044f \u0441 \u0440\u0430\u0434\u043e\u0441\u0442\u044c\u044e \u043f\u0440\u043e\u0432\u0435\u0434\u0443 \u0434\u043b\u044f \u0432\u0430\u0441 \u0433\u043b\u0443\u0431\u043e\u043a\u0438\u0439 \u0438 \u043f\u043e\u044d\u0442\u0438\u0447\u043d\u044b\u0439 \u0430\u043d\u0430\u043b\u0438\u0437, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044f \u043d\u0430\u0448\u0438 \u044d\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0437\u043d\u0430\u043d\u0438\u044f. \u042f \u043e\u043f\u0438\u0448\u0443 \u0435\u0451 \u044d\u043d\u0435\u0440\u0433\u0438\u044e, \u0434\u0430\u043c \u0441\u043e\u0432\u0435\u0442 \u043d\u0430 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0438 \u0443\u043a\u0430\u0436\u0443, \u043d\u0430 \u0447\u0442\u043e \u0441\u043b\u0435\u0434\u0443\u0435\u0442 \u043e\u0431\u0440\u0430\u0442\u0438\u0442\u044c \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u0435, \u0432\u044b\u0434\u0435\u043b\u0438\u0432 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435 \u043a\u0430\u0440\u0442\u044b **\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c**.","cards":["\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c"]}]
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Received packet MESSAGE data 2["request_reading",{"spread":"three_card","user_id":0,"question":""}]
+received event "request_reading" from E3_Q0hmh1vALb27_AAAD [/]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shuffling","message":"\ud83c\udf0c \u041d\u0430\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u044e\u0441\u044c \u043d\u0430 \u0432\u0430\u0448\u0438 \u0432\u0438\u0431\u0440\u0430\u0446\u0438\u0438..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"drawing_cards","message":"\ud83c\udccf \u0422\u0430\u0441\u0443\u044e \u043a\u043e\u043b\u043e\u0434\u0443 \u0432 \u0442\u0438\u0448\u0438\u043d\u0435 \u044d\u0444\u0438\u0440\u0430..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"shaping","message":"\u2728 \u041a\u0430\u0440\u0442\u044b \u043b\u043e\u0436\u0430\u0442\u0441\u044f \u0432 \u0443\u0437\u043e\u0440 \u0441\u0443\u0434\u044c\u0431\u044b..."}]
+emitting event "reading_progress" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_progress",{"status":"interpreting","message":"\ud83d\udd2e \u0412\u0438\u0434\u0435\u043d\u0438\u044f \u043e\u0431\u0440\u0435\u0442\u0430\u044e\u0442 \u0444\u043e\u0440\u043c\u0443..."}]
+emitting event "reading_complete" to E3_Q0hmh1vALb27_AAAD [/]
+jD-_COWPP7SSEVzNAAAC: Sending packet MESSAGE data 2["reading_complete",{"spread":"three_card","interpretation":"\u042f \u0433\u043e\u0442\u043e\u0432\u0430 \u043f\u0440\u043e\u0432\u0435\u0441\u0442\u0438 \u0434\u043b\u044f \u0432\u0430\u0441 \u0440\u0430\u0441\u043a\u043b\u0430\u0434 \u043d\u0430 \u0442\u0440\u0438 \u043a\u0430\u0440\u0442\u044b \u0438 \u0434\u0430\u0442\u044c \u0433\u043b\u0443\u0431\u043e\u043a\u0443\u044e \u0438\u043d\u0442\u0435\u0440\u043f\u0440\u0435\u0442\u0430\u0446\u0438\u044e, \u043d\u043e \u043c\u043d\u0435 \u043d\u0443\u0436\u043d\u043e \u0437\u043d\u0430\u0442\u044c, \u043a\u0430\u043a\u0438\u0435 \u043a\u0430\u0440\u0442\u044b \u0432\u044b\u043f\u0430\u043b\u0438. \u041f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u043d\u0430\u0437\u043e\u0432\u0438\u0442\u0435 \u0438\u0445, \u0438 \u044f \u043d\u0430\u0439\u0434\u0443 \u0438\u0445 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0432 \u043d\u0430\u0448\u0435\u0439 \u044d\u043d\u0446\u0438\u043a\u043b\u043e\u043f\u0435\u0434\u0438\u0438, \u0447\u0442\u043e\u0431\u044b \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0441\u0432\u044f\u0437\u043d\u043e\u0435 \u043f\u043e\u0432\u0435\u0441\u0442\u0432\u043e\u0432\u0430\u043d\u0438\u0435 \u043e \u0432\u0430\u0448\u0435\u043c \u043f\u0440\u043e\u0448\u043b\u043e\u043c, \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0435\u043c \u0438 \u0431\u0443\u0434\u0443\u0449\u0435\u043c. \u041d\u0430\u0437\u0432\u0430\u043d\u0438\u044f \u043a\u0430\u0440\u0442 \u0431\u0443\u0434\u0443\u0442 \u0432\u044b\u0434\u0435\u043b\u0435\u043d\u044b **\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c**.","cards":["\u0436\u0438\u0440\u043d\u044b\u043c \u0448\u0440\u0438\u0444\u0442\u043e\u043c"]}]
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+jD-_COWPP7SSEVzNAAAC: Sending packet PING data None
+jD-_COWPP7SSEVzNAAAC: Received packet PONG data 
+wgJEO8uVQ83SE3tnAAAE: Sending packet OPEN data {'sid': 'wgJEO8uVQ83SE3tnAAAE', 'upgrades': ['websocket'], 'pingTimeout': 20000, 'pingInterval': 25000, 'maxPayload': 1000000}
+wgJEO8uVQ83SE3tnAAAE: Received packet MESSAGE data 0
+emitting event "connected" to FZiwDo6F2LErwRc9AAAF [/]
+wgJEO8uVQ83SE3tnAAAE: Sending packet MESSAGE data 2["connected",{"message":"Welcome to Lumina's Grimoire"}]
+wgJEO8uVQ83SE3tnAAAE: Sending packet MESSAGE data 0{"sid":"FZiwDo6F2LErwRc9AAAF"}
+wgJEO8uVQ83SE3tnAAAE: Received request to upgrade to websocket
+wgJEO8uVQ83SE3tnAAAE: Upgrade to websocket successful
